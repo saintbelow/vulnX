@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VulnX normalized training record 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "label": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "cwe_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CWE-[0-9]+$"
+      }
+    },
+    "cve_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+      }
+    },
+    "split": {
+      "enum": [
+        null,
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "label_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "member_store": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstream_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archive": {
+          "type": "string"
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "archive",
+        "archive_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "analysis_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "sample_id",
+    "dataset_id",
+    "project_id",
+    "language",
+    "source_path",
+    "source_hash",
+    "label",
+    "cwe_ids",
+    "cve_ids",
+    "split",
+    "label_confidence",
+    "provenance",
+    "license",
+    "analysis_evidence"
+  ],
+  "additionalProperties": false
+}
